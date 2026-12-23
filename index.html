@@ -40,17 +40,18 @@
     <div class="section-content">
       <h2>About Us</h2>
       <p class="about-desc">
-        Rini Tea Stall is local restaurant located in Dinthar Veng, Aizawl, offering fresh tea, traditional snacks, and hot dish prepared daily for you.
+        <span class="achievement-highlight">Nominee of Mizoram Culinary Award (Thingpui Dawr Award) 2026</span><br>
+        We are an FSSAI licensed store, committed to serving you fresh, safe, and quality food every day. Thank you to all our customers for supporting our store!
       </p>
       
       <h3>Opening Hours</h3>
       <table class="hours-table">
-        <tr><td>Monday</td><td>5:30 AM – 5:00 PM</td></tr>
-        <tr><td>Tuesday</td><td>5:30 AM – 5:00 PM</td></tr>
-        <tr><td>Wednesday</td><td>5:30 AM – 5:00 PM</td></tr>
-        <tr><td>Thursday</td><td>5:30 AM – 5:00 PM</td></tr>
-        <tr><td>Friday</td><td>5:30 AM – 5:00 PM</td></tr>
-        <tr><td>Saturday</td><td>5:30 AM – 5:00 PM</td></tr>
+        <tr><td>Monday</td><td>6:00 AM – 5:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>6:00 AM – 5:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>6:00 AM – 5:00 PM</td></tr>
+        <tr><td>Thursday</td><td>6:00 AM – 5:00 PM</td></tr>
+        <tr><td>Friday</td><td>6:00 AM – 5:00 PM</td></tr>
+        <tr><td>Saturday</td><td>6:00 AM – 5:00 PM</td></tr>
         <tr class="closed"><td>Sunday</td><td>CLOSED</td></tr>
       </table>
     </div>
@@ -79,9 +80,47 @@
     </div>
   </section>
 
+  <!-- Reusable Event / Greeting Popup -->
+  <div id="pop-up" role="dialog" aria-modal="true" aria-labelledby="pop-up-title">
+    <div class="pop-up-content">
+      <button type="button" class="pop-up-close" aria-label="Close popup">&times;</button>
+      <span class="pop-up-badge">Season's Greetings</span>
+      <h2 id="pop-up-title" class="pop-up-title">Merry Christmas &amp; Happy New Year</h2>
+      <p class="pop-up-message">
+        Wishing you and your loved ones warmth, joy, and wonderful moments together from all of us at Rini Tea Stall.
+      </p>
+      <button type="button" class="btn pop-up-btn">Continue to Site</button>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <p>&copy; 2026 Rini Tea Stall. All Rights Reserved. | Created by <a href="tel:+919362878316">VL Ramnghaka</a></p>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const popup = document.getElementById('pop-up');
+      if (!popup) return;
+
+      const closeBtn = popup.querySelector('.pop-up-close');
+      const actionBtn = popup.querySelector('.pop-up-btn');
+
+      const closePopup = () => popup.classList.remove('is-visible');
+
+      popup.classList.add('is-visible');
+
+      if (closeBtn) closeBtn.addEventListener('click', closePopup);
+      if (actionBtn) actionBtn.addEventListener('click', closePopup);
+      popup.addEventListener('click', (event) => {
+        if (event.target === popup) closePopup();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && popup.classList.contains('is-visible')) {
+          closePopup();
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>

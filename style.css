@@ -416,3 +416,113 @@ body.menu {
   cursor: pointer;
   color: inherit
 }
+
+/* ==========================================================================
+   ABOUT SECTION & ACHIEVEMENT HIGHLIGHT
+   ========================================================================== */
+.about-desc {
+  max-width: 650px;
+  margin: 0 auto 10px;
+  line-height: 1.65;
+  font-size: 1.05rem;
+}
+
+.achievement-highlight {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 20px;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+  letter-spacing: 0.2px;
+}
+
+/* ==========================================================================
+   REUSABLE EVENT / GREETING POPUP (#pop-up)
+   --------------------------------------------------------------------------
+   Reusable modal overlay for seasonal greetings, events, and announcements.
+   - Hidden by default (`display: none`).
+   - Add the `.is-visible` class on `#pop-up` (e.g. on DOMContentLoaded) to
+     display it centered over the viewport.
+   - Inner structure: `.pop-up-content`, `.pop-up-close`, `.pop-up-badge`,
+     `.pop-up-title`, `.pop-up-message`, and `.pop-up-btn`.
+   ========================================================================== */
+#pop-up {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#pop-up.is-visible {
+  display: flex;
+}
+
+.pop-up-content {
+  background: var(--card-bg);
+  color: var(--text-dark);
+  max-width: 460px;
+  width: 100%;
+  padding: 34px 28px 28px;
+  border-radius: 14px;
+  border-top: 6px solid var(--accent-color);
+  position: relative;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.3s ease;
+}
+
+.pop-up-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--primary-color);
+  transition: var(--transition);
+}
+
+.pop-up-close:hover {
+  color: var(--accent-color);
+}
+
+.pop-up-badge {
+  display: inline-block;
+  background-color: var(--bg-light);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.pop-up-title {
+  font-size: 1.7rem;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.pop-up-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.pop-up-btn {
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
